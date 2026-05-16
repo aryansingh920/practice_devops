@@ -1,0 +1,21 @@
+# my-hello-app/values.yaml
+
+replicaCount: 2
+
+image:
+  repository: hello-web
+  tag: v4
+  pullPolicy: IfNotPresent
+
+service:
+  type: ClusterIP
+  port: 80
+  targetPort: 80
+
+resources:
+  limits:
+    cpu: "250m"
+    memory: "256Mi"
+  requests:
+    cpu: "100m"
+    memory: "128Mi"

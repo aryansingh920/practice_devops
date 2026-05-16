@@ -30,3 +30,25 @@ kind load docker-image web-app:0.1 --name kind-devops-app-cluster
 
 
 kubectl apply -f k8s/deployment.yaml
+
+
+
+helm create my-hello-app
+
+helm template my-release-app ./my-hello-app
+
+helm install my-release-app ./my-hello-app
+
+helm upgrade my-release-app ./my-hello-app
+
+helm uninstall my-release-app
+
+
+# deployment process
+docker build --no-cache -t hello-web:v4 .
+
+kind load docker-image hello-web:v4 --name devops-app-cluster
+
+helm upgrade my-release-app ./my-hello-app
+
+kubectl rollout restart deployment/my-release-app-deployment
